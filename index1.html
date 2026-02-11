@@ -8,18 +8,43 @@
     <title>Document</title>
 </head>
 <body>
-<input id="a" value="" placeholder="a"></input>
+<h2> QUẢN LÝ SÁCH</h2>
 
-+
+<div class="top-bar">
+    <button onclick="moForm()">+ Thêm sách</button>
+    <input type="text" id="searchInput" placeholder="Tìm theo tên..." onkeyup="timKiem()">
+</div>
 
-<input id="b" value="" placeholder="b"></input>
-<button onclick="
-let a,b;
-a=document.getElementById('a').value;
-b=document.getElementById('b').value;
-let sum=Number(a)+Number(b);
-document.write('ketqua: '+sum);
-">=</button>
-<script src="my.js"></script>
+<table>
+    <thead>
+    <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Năm XB</th>
+        <th>Số lượng</th>
+        <th>Tình trạng</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody id="danhSach"></tbody>
+</table>
+
+<!-- FORM POPUP -->
+<div class="modal" id="formModal">
+    <div class="modal-content">
+        <h3>Thêm Sách</h3>
+        <input type="text" id="maSach" placeholder="Mã sách (VD: 12345)">
+        <input type="text" id="tenSach" placeholder="Tên sách">
+        <input type="text" id="namXB" placeholder="Năm xuất bản">
+        <input type="number" id="soQuyen" placeholder="Số lượng">
+        <div class="btn-group">
+            <button onclick="themSach()">Lưu</button>
+            <button onclick="dongForm()">Hủy</button>
+        </div>
+        <p id="error" class="error"></p>
+    </div>
+</div>
+
+<script src="Sach.js"></script>
 </body>
 </html>
